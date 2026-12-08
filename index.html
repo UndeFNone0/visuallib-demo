@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="VisualLib — читалка новелл с иллюстрациями для каждой сцены.">
+<title>VisualLib — библиотека новелл</title>
+<link rel="stylesheet" href="style.css?v=shelf-progress">
+<script defer src="ambience.js"></script>
+<script defer src="app.js?v=shelf-progress"></script>
+</head>
+<body>
+<header class="top">
+  <div class="bar">
+    <a class="brand" href="#" aria-label="VisualLib, главная"><b aria-hidden="true">V</b> VisualLib</a>
+    <nav aria-label="Разделы"><a href="#catalog">Каталог</a><a href="#shelf">Моя полка</a><a href="#album">Альбом</a></nav>
+    <button class="outline" id="resume" hidden>Продолжить чтение</button>
+  </div>
+</header>
+<main id="library">
+  <section class="hero">
+    <div class="herocopy">
+      <div class="kicker"><i></i> Иллюстрированные новеллы</div>
+      <h1>Читай<br><em>сценами.</em></h1>
+      <p>Фон, сюжетные арты и звук меняются по ходу чтения.</p>
+      <div class="actions"><a class="gold" id="demoLink" href="#read/preview/0/0" hidden>Открыть демо-главу</a><button class="outline" data-open-editor>Добавить главу</button><button class="outline mobile-resume" id="mobileResume" hidden>Продолжить</button></div>
+    </div>
+    <a class="featured-story" id="featuredStory" href="#novel/preview" hidden>
+      <img src="saltan-title-background.jpg" alt="" width="1536" height="1024" fetchpriority="high">
+      <span class="featured-caption"><span><small>Демо-новелла</small><strong>Сказка о царе Салтане</strong></span></span>
+    </a>
+  </section>
+  <section class="catalog" id="catalog">
+    <div class="catalog-head"><h2 id="shelfTitle">Каталог новелл</h2>
+      <label class="search" hidden><span aria-hidden="true">⌕</span><input id="query" type="search" placeholder="Поиск по названию" aria-label="Поиск по названию"></label>
+    </div>
+    <p id="catalogStatus" role="status" hidden></p>
+    <div id="shelfFilters" class="filters" aria-label="Статус чтения" hidden></div>
+    <div class="filters" aria-label="Фильтр по жанру" hidden></div>
+    <div class="catalog-empty" id="catalogEmpty" hidden>
+      <p>Отмечайте новеллы звёздочкой, чтобы сохранить их на полке.</p>
+      <a class="outline" href="#catalog">Открыть каталог</a>
+    </div>
+    <div class="grid" id="books"></div>
+  </section>
+</main>
+<main id="novelPage" class="novel-page" hidden>
+  <a class="novel-back" href="#catalog">К каталогу</a>
+  <div class="novel-intro">
+    <div id="novelCover" class="art novel-cover" aria-hidden="true"></div>
+    <div class="novel-description">
+      <p class="novel-meta" id="novelMeta"></p>
+      <h1 id="novelName"></h1>
+      <p id="novelSynopsis" hidden></p>
+      <div class="actions">
+        <button class="gold" id="novelResume"></button>
+        <button class="outline" id="novelShelf" aria-pressed="false"></button>
+      </div>
+    </div>
+  </div>
+  <div class="novel-sections">
+    <section aria-labelledby="novelChaptersTitle">
+      <h2 id="novelChaptersTitle">Главы</h2>
+      <ol id="novelChapters" class="novel-chapters"></ol>
+    </section>
+    <section aria-labelledby="novelGalleryTitle">
+      <h2 id="novelGalleryTitle">Галерея</h2>
+      <p id="novelGalleryStatus"></p>
+      <div id="novelGallery" class="novel-gallery"></div>
+    </section>
+  </div>
+</main>
+<main id="album" class="album" hidden>
+  <div class="catalog-head">
+    <h2>Альбом персонажей</h2>
+    <span id="shardTotal"></span>
+  </div>
+  <div class="reward-progress"><span id="albumRewardProgress"></span><progress id="albumRewardMeter" aria-label="Прогресс до следующей карточки"></progress></div>
+  <div class="album-grid" id="albumCards"></div>
+  <button class="outline" id="openExchange" hidden>Обменять осколки</button>
+  <a class="outline" href="#catalog">К каталогу</a>
+</main>
+<section id="reader" hidden>
+  <div class="reader-tools">
+    <a id="readerNovel" href="#catalog">К новелле</a>
+    <label><span>Глава</span> <select id="chapter" aria-label="Выбрать главу"></select></label>
+    <button class="outline reader-menu-toggle" id="readerMenu" type="button" aria-expanded="false" aria-controls="readerActions">Меню</button>
+    <div class="reader-actions" id="readerActions">
+      <button class="outline" id="openContents">Оглавление</button>
+      <button class="outline" id="openBookmarks">Закладки</button>
+      <button class="outline" id="openReaderSettings">Настройки</button>
+      <button class="outline" id="soundToggle" aria-pressed="false">Звук выключен</button>
+    </div>
+  </div>
+  <div class="reading">
+    <aside class="stage" aria-label="Иллюстрация к активной сцене">
+      <div id="sceneArt" class="art"></div>
+      <div id="mascot" class="mascot" role="img"></div>
+      <div class="stage-label"><div class="kicker" id="sceneNumber"></div><strong id="location"></strong></div>
+    </aside>
+    <article id="story"></article>
+  </div>
+  <div class="reading-progress" aria-hidden="true"></div>
+</section>
+<dialog id="galleryDialog" aria-labelledby="galleryTitle">
+  <form method="dialog"><button class="outline close" aria-label="Закрыть">×</button></form>
+  <h2 id="galleryTitle"></h2>
+  <img id="galleryImage" alt="">
+  <p id="galleryCaption" hidden></p>
+</dialog>
+<dialog id="rewardDialog" aria-labelledby="rewardTitle">
+  <form method="dialog"><button class="outline close" aria-label="Закрыть">×</button></form>
+  <h2 id="rewardTitle">Награда за главу</h2>
+  <div id="rewardCard"></div>
+  <p id="rewardMessage" role="status"></p>
+  <a class="outline" href="#album">Открыть альбом</a>
+</dialog>
+<dialog id="exchangeDialog" aria-labelledby="exchangeTitle">
+  <form method="dialog"><button class="outline close" aria-label="Закрыть">×</button></form>
+  <h2 id="exchangeTitle">Обмен осколков</h2>
+  <form id="exchangeForm">
+    <label>Персонаж<select id="exchangeCharacter" required></select></label>
+    <label>Недостающая карточка<select id="exchangeVariant" required></select></label>
+    <p id="exchangeBalance" role="status"></p>
+    <button class="gold" type="submit" id="confirmExchange">Получить карточку</button>
+  </form>
+</dialog>
+<dialog id="contentsDialog" aria-labelledby="contentsTitle">
+  <form method="dialog"><button class="outline close" aria-label="Закрыть">×</button></form>
+  <h2 id="contentsTitle">Оглавление</h2>
+  <nav id="contentsList" aria-label="Главы и сцены"></nav>
+</dialog>
+<dialog id="bookmarksDialog" aria-labelledby="bookmarksTitle">
+  <form method="dialog"><button class="outline close" aria-label="Закрыть">×</button></form>
+  <h2 id="bookmarksTitle">Закладки</h2>
+  <div id="bookmarksList"></div>
+</dialog>
+<dialog id="characterDialog" aria-labelledby="characterName">
+  <form method="dialog"><button class="outline close" aria-label="Закрыть">×</button></form>
+  <h2 id="characterName"></h2>
+  <img id="characterPortrait" alt="" hidden>
+  <p id="characterDescription"></p>
+</dialog>
+<dialog id="readerSettings" aria-labelledby="readerSettingsTitle">
+  <form method="dialog"><button class="outline close" aria-label="Закрыть">×</button></form>
+  <h2 id="readerSettingsTitle">Настройки чтения</h2>
+  <div class="reading-settings">
+    <fieldset><legend>Фон</legend>
+    <label>Тип фона <select id="readerBackground"><option value="chapter">Фоны главы</option><option value="solid">Однотонный</option><option value="gradient">Градиент</option></select></label>
+    <div class="reader-colors" id="readerColors" hidden>
+      <label id="readerColorLabel" for="readerColor">Цвет фона</label><input id="readerColor" type="color">
+      <label id="readerGradientLabel" for="readerGradientColor">Конечный цвет</label><input id="readerGradientColor" type="color">
+    </div>
+    <label id="readerGradientAngle">Угол градиента <output for="gradientAngle" id="gradientAngleValue"></output><input type="range" id="gradientAngle" min="0" max="360" step="5"></label>
+    <label id="readerPanelSetting">Прозрачность панели <output for="panelOpacity" id="panelOpacityValue"></output><input type="range" id="panelOpacity" min="0" max="80" step="5"></label>
+    </fieldset>
+    <fieldset><legend>Текст</legend>
+    <label>Шрифт <select id="readerTypeface"><option value="original">По умолчанию</option><option value="georgia">Georgia</option><option value="sans">Системный без засечек</option><option value="verdana">Verdana</option><option value="mono">Моноширинный</option></select></label>
+    <label>Цвет текста <input type="color" id="readerInk"></label>
+    <label>Выравнивание <select id="readerAlign"><option value="left">По левому краю</option><option value="justify">По ширине</option></select></label>
+    <label>Размер текста <output for="fontSize" id="fontSizeValue"></output><input type="range" id="fontSize" min="14" max="40" step="1"></label>
+    <label>Межстрочный интервал <output for="lineHeight" id="lineHeightValue"></output><input type="range" id="lineHeight" min="1.2" max="2.4" step="0.01"></label>
+    <label>Интервал между абзацами <output for="paragraphGap" id="paragraphGapValue"></output><input type="range" id="paragraphGap" min="0" max="48" step="1"></label>
+    <label>Отступ первой строки <output for="paragraphIndent" id="paragraphIndentValue"></output><input type="range" id="paragraphIndent" min="0" max="48" step="1"></label>
+    <label>Поля по бокам <output for="readerPadding" id="readerPaddingValue"></output><input type="range" id="readerPadding" min="0" max="64" step="1"></label>
+    <label>Ширина колонки <output for="columnWidth" id="columnWidthValue"></output><input type="range" id="columnWidth" min="420" max="760" step="20"></label>
+    </fieldset>
+    <label>Громкость звука <output for="soundVolume" id="soundVolumeValue"></output><input type="range" id="soundVolume" min="0" max="100" step="5"></label>
+    <button class="outline" id="mode" aria-pressed="false">Только текст</button>
+    <button class="outline" id="resetReaderSettings">Сбросить настройки оформления</button>
+  </div>
+</dialog>
+<dialog id="editor">
+  <form method="dialog"><button class="outline close" aria-label="Закрыть">×</button></form>
+  <h2>Добавить готовую главу</h2>
+  <form id="importForm">
+    <label>Название новеллы<input name="book" required maxlength="120" list="bookNames"></label>
+    <label>Аннотация новеллы<textarea name="description" rows="2" maxlength="800" placeholder="Необязательно"></textarea></label>
+    <label>Ссылка HTTPS на фон страницы новеллы<input name="pageBackground" type="url" pattern="https://.+" placeholder="Необязательно"></label>
+    <datalist id="bookNames"></datalist>
+    <label>Жанр<select name="genre"><option>Фэнтези</option><option>Мистика</option><option>Приключения</option><option>Романтика</option><option>Другое</option></select></label>
+    <label>Название главы<input name="chapter" required maxlength="120"></label>
+    <label>Текст главы<textarea name="text" rows="7" required aria-describedby="dividerHint"></textarea></label>
+    <small id="dividerHint">Поставьте три дефиса на отдельной строке между сценами. Абзацы в сцене разделите пустой строкой.</small>
+    <label>Или загрузите файл .txt<input id="chapterFile" type="file" accept=".txt,text/plain"></label>
+    <button type="button" class="outline" id="prepare">Настроить сцены</button>
+    <div id="sceneSettings"></div>
+    <p id="editorStatus" role="status"></p>
+    <button class="gold" id="saveChapter" hidden>Сохранить главу</button>
+  </form>
+</dialog>
+<dialog id="scenePreview" aria-labelledby="previewTitle">
+  <form method="dialog"><button class="outline close" aria-label="Закрыть предпросмотр">×</button></form>
+  <h2 id="previewTitle">Предпросмотр сцены</h2>
+  <div class="preview-tools">
+    <label>Сцена <select id="previewScene"></select></label>
+    <button class="outline" type="button" id="previewSound" aria-pressed="false">Проверить звук</button>
+  </div>
+  <div class="preview-stage">
+    <div id="previewBackdrop" class="art"></div>
+    <span id="previewMascot" class="mascot" role="img"></span>
+    <article id="previewText"></article>
+  </div>
+</dialog>
+<footer>VisualLib</footer>
+</body>
+</html>
