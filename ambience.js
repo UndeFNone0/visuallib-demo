@@ -1,4 +1,4 @@
-const ambience = (() => {
+export const ambience = (() => {
   const presets = {
     rain: { filter: 'highpass', frequency: 720, gain: .16, cycles: 0, depth: 0 },
     wind: { filter: 'lowpass', frequency: 380, gain: .34, cycles: 2, depth: .41 },
