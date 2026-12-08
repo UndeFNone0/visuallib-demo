@@ -252,3 +252,20 @@ select,#importForm input:not([type=file],[type=range]),#importForm textarea { wi
   .reader-menu-toggle[aria-expanded="false"] + .reader-actions { display: none }
   .reader-actions .outline { min-height: 42px }
 }
+#accountDialog > h2 { margin-bottom: 16px }
+.account-trigger { padding: 5px 9px; min-height: 32px }
+.account-form { display: grid; gap: 12px; margin-block: 14px }
+.account-form > button { justify-self: start }
+.account-form label { display: grid; gap: 4px }
+.account-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px }
+.account-card { --profile-accent: #dedede; display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; gap: 13px; padding: 14px; border: 1px solid var(--line); border-left: 3px solid var(--profile-accent); border-radius: 9px; overflow-wrap: anywhere }
+.account-card[data-accent="amber"] { --profile-accent: #e7ae56 }
+.account-card[data-accent="violet"] { --profile-accent: #bc9cf5 }
+.account-card[data-accent="teal"] { --profile-accent: #67d2bf }
+.account-avatar { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 9px; background: color-mix(in srgb, var(--profile-accent) 15%, var(--surface)); font-size: 1.4rem }
+.account-card strong { color: var(--profile-accent) }
+.account-card p { margin: 3px 0 0; color: var(--muted); white-space: pre-wrap }
+.account-note { color: var(--muted); font-size: .86rem }
+.account-password { margin: 15px 0 }
+.account-password summary { cursor: pointer }
+.account-logout { margin-top: 5px }

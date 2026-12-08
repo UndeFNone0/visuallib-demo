@@ -2,17 +2,19 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' https:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="VisualLib — читалка новелл с иллюстрациями для каждой сцены.">
 <title>VisualLib — библиотека новелл</title>
-<link rel="stylesheet" href="style.css?v=shelf-progress">
-<script type="module" src="app.js?v=modules"></script>
+<link rel="stylesheet" href="style.css?v=accounts">
+<script type="module" src="app.js?v=accounts"></script>
 </head>
 <body>
 <header class="top">
   <div class="bar">
     <a class="brand" href="#" aria-label="VisualLib, главная"><b aria-hidden="true">V</b> VisualLib</a>
-    <nav aria-label="Разделы"><a href="#catalog">Каталог</a><a href="#shelf">Моя полка</a><a href="#album">Альбом</a></nav>
+    <nav aria-label="Разделы"><a href="#catalog">Каталог</a><a href="#shelf">Моя полка</a><a href="#album">Альбом</a><button type="button" class="outline account-trigger" id="openAccount" hidden>Войти</button></nav>
     <button class="outline" id="resume" hidden>Продолжить чтение</button>
   </div>
 </header>
@@ -139,6 +141,47 @@
   <h2 id="characterName"></h2>
   <img id="characterPortrait" alt="" hidden>
   <p id="characterDescription"></p>
+</dialog>
+<dialog id="accountDialog" aria-labelledby="accountTitle">
+  <form method="dialog"><button class="outline close" aria-label="Закрыть">×</button></form>
+  <h2 id="accountTitle">Аккаунт</h2>
+  <section id="accountGuest">
+    <div class="actions">
+      <button type="button" class="outline" id="accountSignIn" aria-pressed="true">Вход</button>
+      <button type="button" class="outline" id="accountSignUp" aria-pressed="false">Регистрация</button>
+    </div>
+    <form id="accountCredentials" class="account-form">
+      <label>Логин<input name="username" autocomplete="username" pattern="[A-Za-z0-9_]{3,24}" maxlength="24" required></label>
+      <label>Пароль<input name="password" type="password" autocomplete="current-password" maxlength="256" required></label>
+      <p class="account-note" id="accountRegisterHint" hidden>Логин — от 3 до 24 латинских букв, цифр или знаков подчёркивания. Пароль — от 12 символов.</p>
+      <button class="gold" type="submit" id="accountSubmit">Войти</button>
+    </form>
+  </section>
+  <section id="accountMember" hidden>
+    <div class="account-card" id="accountCard" data-accent="silver">
+      <span class="account-avatar" id="accountAvatar" aria-hidden="true">📖</span>
+      <div><strong id="accountDisplay"></strong><p id="accountHandle"></p><p id="accountBio"></p></div>
+    </div>
+    <form id="accountProfile" class="account-form">
+      <label>Имя в профиле<input name="display_name" maxlength="40" required></label>
+      <label>О себе<textarea name="bio" rows="3" maxlength="400"></textarea></label>
+      <div class="account-options">
+        <label>Аватар<select name="avatar"><option value="book">Книга</option><option value="moon">Луна</option><option value="fox">Лиса</option><option value="spark">Звезда</option></select></label>
+        <label>Цвет профиля<select name="accent"><option value="silver">Серебро</option><option value="amber">Янтарь</option><option value="violet">Фиолетовый</option><option value="teal">Бирюзовый</option></select></label>
+      </div>
+      <button class="gold" type="submit">Сохранить профиль</button>
+    </form>
+    <details class="account-password">
+      <summary>Сменить пароль</summary>
+      <form id="accountPassword" class="account-form">
+        <label>Текущий пароль<input name="current_password" type="password" autocomplete="current-password" maxlength="256" required></label>
+        <label>Новый пароль<input name="new_password" type="password" autocomplete="new-password" minlength="12" maxlength="256" required></label>
+        <button class="outline" type="submit">Сохранить пароль</button>
+      </form>
+    </details>
+    <button class="outline account-logout" type="button" id="accountLogout">Выйти</button>
+  </section>
+  <p class="account-note" id="accountNotice" role="status" aria-live="polite"></p>
 </dialog>
 <dialog id="readerSettings" aria-labelledby="readerSettingsTitle">
   <form method="dialog"><button class="outline close" aria-label="Закрыть">×</button></form>

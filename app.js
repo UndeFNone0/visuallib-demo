@@ -5,6 +5,7 @@ import { current, drawReader, leaveReader, prepareReaderRoute } from './js/reade
 import { drawAlbum, drawExchange, updateRewardButton } from './js/rewards.js';
 import { goRead } from './js/navigation.js';
 import './js/editor.js';
+import './js/account.js';
 
 const reader = $('#reader');
 const library = $('#library');
